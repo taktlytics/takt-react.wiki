@@ -1,6 +1,7 @@
 ### Takt — `@vskstudio/takt-react`
 
 - [[Home]]
+  - [Widgets](Home#widgets)
 
 ---
 **Ecosystem**
