@@ -79,6 +79,8 @@ export function SignupButton() {
 | `respectDnt`       | `boolean`             | `true`               | Suppress events when the browser's Do Not Track is enabled.    |
 | `excludeLocalhost` | `boolean`             | `true`               | Suppress events on localhost and private IP ranges.            |
 | `exclude`          | `string[]`                | —                    | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
+| `scrubUrl`         | `(url: string) => string` | —                | Transform URLs before they are sent: page, referrer, and the `url` prop of outbound-link and file-download events. Component prop only. |
+| `debug`            | `boolean`             | `false`              | Log each payload to the console before sending.                |
 
 > Config props are read once when `<Takt>` mounts. Changing them afterwards has no effect — remount the component to reconfigure.
 
@@ -166,6 +168,24 @@ The main entry ships with a built-in `'use client'` banner, and `<Takt>` boots i
 ## Privacy
 
 All privacy behavior lives in [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core): Do Not Track support, localhost exclusion, opt-in/opt-out consent, and a frozen wire payload. This wrapper never alters any of it.
+
+### Consent before mount
+
+`useTakt().optOut()`, `useTakt().optIn()` and `useTakt().isOptedOut()` work before `<Takt>` has mounted: they go straight to the stored choice, and so do the `optOut`, `optIn` and `isOptedOut` functions exported by the package. A consent banner can render first, and the instance created later honours the choice.
+
+```tsx
+import { useState } from 'react'
+import { isOptedOut, optIn, optOut } from '@vskstudio/takt-react'
+
+function AnalyticsToggle() {
+  const [blocked, setBlocked] = useState(isOptedOut)
+  const toggle = () => {
+    blocked ? optIn() : optOut()
+    setBlocked(isOptedOut())
+  }
+  return <button onClick={toggle}>{blocked ? 'Enable analytics' : 'Disable analytics'}</button>
+}
+```
 
 ## License
 
