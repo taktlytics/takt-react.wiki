@@ -25,7 +25,7 @@ A thin, SSR-safe React layer over [`@vskstudio/takt-core`](https://www.npmjs.com
 pnpm add @vskstudio/takt-react @vskstudio/takt-core
 ```
 
-`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies.
+`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`.
 
 ## Quick start — provider + hook
 
@@ -81,8 +81,55 @@ export function SignupButton() {
 | `exclude`          | `string[]`                | —                    | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
 | `scrubUrl`         | `(url: string) => string` | —                | Transform URLs before they are sent: page, referrer, and the `url` prop of outbound-link and file-download events. Component prop only. |
 | `debug`            | `boolean`             | `false`              | Log each payload to the console before sending.                |
+| `redactRoutes`     | `string[]`            | none                 | Sensitive route patterns: a matching path is sent as the pattern, e.g. `['/verify/[token]', '/reset/:code']`. See [Route redaction](#route-redaction). |
+| `routeTemplates`   | `boolean`             | `false`              | Send every page as its route template instead of the real path. Needs `routeTemplate`. |
+| `routeTemplate`    | `() => string \| null` | none               | Returns the current route template, e.g. `reactRouterTemplate(router)`. Used when `routeTemplates` is on. Component prop only. |
 
-> Config props are read once when `<Takt>` mounts. Changing them afterwards has no effect — remount the component to reconfigure.
+> Config props are read once when `<Takt>` mounts. Changing them afterwards has no effect, so remount the component to reconfigure. The one exception is `routeTemplate`: `<Takt>` always calls the function from the latest render.
+
+## Route redaction
+
+Since 0.8.0 (with `@vskstudio/takt-core` 0.10.0). Query strings are stripped by default, but path segments are sent as they are: `/verify/abc123` leaks the token. List the sensitive routes in `redactRoutes` and a matching path is sent as the pattern, while every other page keeps its real path. Patterns accept `[param]`, `[[optional]]`, `[...rest]`, `(group)`, `:param`, `:param?`, `*` and `**`. The rule covers the page URL, same-origin referrers, outbound and download links, and 404 paths.
+
+```tsx
+<Takt redactRoutes={['/verify/[token]', '/reset/:code', '/invoices/:id']}>
+  <App />
+</Takt>
+```
+
+This is the recommended setup for Next.js: the App Router exposes no route template on the client, so list the dynamic routes that carry secrets, using the same `[param]` names as your `app/` folders.
+
+`routeTemplates` sends every page as its route template, so `/users/42` becomes `/users/:id`. It suits fully private apps; on a public site it merges every article into one row. Takt needs to know the matched route, which it reads from `routeTemplate`. With a React Router data router (`createBrowserRouter`), pass `reactRouterTemplate(router)`:
+
+```tsx
+import { RouterProvider, createBrowserRouter } from 'react-router'
+import { Takt, reactRouterTemplate } from '@vskstudio/takt-react'
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'users/:id', element: <User /> },
+      { path: 'docs/*', element: <Docs /> },
+    ],
+  },
+])
+
+export function App() {
+  return (
+    <Takt routeTemplates routeTemplate={() => reactRouterTemplate(router)}>
+      <RouterProvider router={router} />
+    </Takt>
+  )
+}
+```
+
+`reactRouterTemplate` joins the `path` of every matched route (`/users/:id`, `/docs/*`), skips index and layout routes without a `path`, and returns `null` when nothing matches. When the resolver returns nothing, `redactRoutes` still applies and the real path is sent otherwise. It reads `router.state.matches` only, so it adds no dependency on `react-router`.
+
+The CDN snippet does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/vskstudio/takt-core/wiki/Privacy#route-redaction).
+
 
 ## Declarative click tracking
 
@@ -128,6 +175,8 @@ import '@vskstudio/takt-react/element'
 ```
 
 Privacy attributes (`respect-dnt`, `exclude-localhost`, `spa`) are on by default and only disabled by an explicit `"false"`/`"0"`. Presence flags (`outbound`, `files`) activate when the attribute is present.
+
+`redact-routes` takes a comma-separated list of route patterns, e.g. `redact-routes="/verify/[token],/reset/:code"`. `scrubUrl`, `track404`, `routeTemplates` and `routeTemplate` have no attribute equivalent (the element has no router).
 
 ## Widgets
 
