@@ -2,7 +2,7 @@
 
 # @vskstudio/takt-react
 
-**Idiomatic React wrapper for [Takt](https://github.com/vskstudio/takt-core) privacy-friendly analytics.**
+**Idiomatic React wrapper for [Takt](https://github.com/taktlytics/takt-core) privacy-friendly analytics.**
 
 [![npm version](https://img.shields.io/npm/v/@vskstudio/takt-react?color=61dafb&logo=npm)](https://www.npmjs.com/package/@vskstudio/takt-react)
 [![react 18 | 19](https://img.shields.io/badge/react-18%20%7C%2019-61dafb?logo=react&logoColor=000)](https://react.dev)
@@ -128,7 +128,7 @@ export function App() {
 
 `reactRouterTemplate` joins the `path` of every matched route (`/users/:id`, `/docs/*`), skips index and layout routes without a `path`, and returns `null` when nothing matches. When the resolver returns nothing, `redactRoutes` still applies and the real path is sent otherwise. It reads `router.state.matches` only, so it adds no dependency on `react-router`.
 
-The CDN snippet does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/vskstudio/takt-core/wiki/Privacy#route-redaction).
+The CDN snippet does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/taktlytics/takt-core/wiki/Privacy#route-redaction).
 
 
 ## Declarative click tracking
@@ -241,4 +241,4 @@ function AnalyticsToggle() {
 [MIT](./LICENSE)
 
 ---
-Source: [github.com/vskstudio/takt-react](https://github.com/vskstudio/takt-react) · npm [`@vskstudio/takt-react`](https://www.npmjs.com/package/@vskstudio/takt-react) · core wiki: [Takt — Vanilla JS](https://github.com/vskstudio/takt-core/wiki)
+Source: [github.com/taktlytics/takt-react](https://github.com/taktlytics/takt-react) · npm [`@vskstudio/takt-react`](https://www.npmjs.com/package/@vskstudio/takt-react) · core wiki: [Takt — Vanilla JS](https://github.com/taktlytics/takt-core/wiki)
