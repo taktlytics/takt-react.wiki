@@ -12,12 +12,12 @@
 
 ---
 
-A thin, SSR-safe React layer over [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core). It never changes the wire payload or the privacy guarantees — it just makes Takt feel native in a React app.
+A thin, SSR-safe React layer over [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core). It never changes the wire payload or the privacy guarantees. It just makes Takt feel native in a React app.
 
-- **`<Takt>` component** — drop it once near the root; it boots analytics in a mount effect and provides the instance to the tree.
-- **`useTakt()` hook** — grab the live instance anywhere; returns a never-throwing no-op before mount or during SSR.
-- **`useTaktEvent()` hook & `<TaktEvent>` component** — declarative click tracking.
-- **`<takt-analytics>` custom element** — framework-agnostic, React-free embed for non-React pages.
+- **`<Takt>` component**: drop it once near the root; it boots analytics in a mount effect and provides the instance to the tree.
+- **`useTakt()` hook**: grab the live instance anywhere; returns a never-throwing no-op before mount or during SSR.
+- **`useTaktEvent()` hook & `<TaktEvent>` component**: declarative click tracking.
+- **`<takt-analytics>` custom element**: framework-agnostic, React-free embed for non-React pages.
 
 ## Install
 
@@ -27,7 +27,7 @@ pnpm add @vskstudio/takt-react @vskstudio/takt-core
 
 `react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`. Since 0.10.0, the core peer is `>=0.12.1`.
 
-## Quick start — provider + hook
+## Quick start: provider + hook
 
 Mount `<Takt>` once near your root. It fires an initial pageview, wires SPA navigation, and provides the instance to every descendant:
 
@@ -78,8 +78,8 @@ export function SignupButton() {
 | `spa`              | `boolean`             | `true`               | Track SPA navigations (pushState/replaceState + popstate).     |
 | `respectDnt`       | `boolean`             | `true`               | Suppress events when the browser's Do Not Track is enabled.    |
 | `excludeLocalhost` | `boolean`             | `true`               | Suppress events on localhost and private IP ranges.            |
-| `exclude`          | `string[]`                | —                    | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
-| `scrubUrl`         | `(url: string) => string` | —                | Transform URLs before they are sent: page, referrer, and the `url` prop of outbound-link and file-download events. Component prop only. |
+| `exclude`          | `string[]`                | -                    | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time). |
+| `scrubUrl`         | `(url: string) => string` | -                | Transform URLs before they are sent: page, referrer, and the `url` prop of outbound-link and file-download events. Component prop only. |
 | `debug`            | `boolean`             | `false`              | Log each payload to the console before sending.                |
 | `redactRoutes`     | `string[]`            | none                 | Sensitive route patterns: a matching path is sent as the pattern, e.g. `['/verify/[token]', '/reset/:code']`. See [Route redaction](#route-redaction). |
 | `routeTemplates`   | `boolean`             | `false`              | Send every page as its route template instead of the real path. Needs `routeTemplate`. |
@@ -216,7 +216,7 @@ const summary = await stats.summary({ period: '7d' })
 
 ## SSR / Next.js
 
-The main entry ships with a built-in `'use client'` banner, and `<Takt>` boots inside a mount effect, so nothing touches `window`/`document` on the server. In the Next.js App Router, render `<Takt>` from a client component (or the App Router root) and the rest of the API works unchanged. Importing `@vskstudio/takt-react/element` on the server is a no-op — registration is guarded behind a `customElements` check.
+The main entry ships with a built-in `'use client'` banner, and `<Takt>` boots inside a mount effect, so nothing touches `window`/`document` on the server. In the Next.js App Router, render `<Takt>` from a client component (or the App Router root) and the rest of the API works unchanged. Importing `@vskstudio/takt-react/element` on the server is a no-op. Registration is guarded behind a `customElements` check.
 
 ## Privacy
 
@@ -245,4 +245,4 @@ function AnalyticsToggle() {
 [MIT](./LICENSE)
 
 ---
-Source: [github.com/taktlytics/takt-react](https://github.com/taktlytics/takt-react) · npm [`@vskstudio/takt-react`](https://www.npmjs.com/package/@vskstudio/takt-react) · core wiki: [Takt — Vanilla JS](https://github.com/taktlytics/takt-core/wiki)
+Source: [github.com/taktlytics/takt-react](https://github.com/taktlytics/takt-react) · npm [`@vskstudio/takt-react`](https://www.npmjs.com/package/@vskstudio/takt-react) · core wiki: [Takt: Vanilla JS](https://github.com/taktlytics/takt-core/wiki)

@@ -1,4 +1,4 @@
-### Takt — `@vskstudio/takt-react`
+### Takt: `@vskstudio/takt-react`
 
 - [[Home]]
   - [Widgets](Home#widgets)
