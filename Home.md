@@ -25,7 +25,7 @@ A thin, SSR-safe React layer over [`@vskstudio/takt-core`](https://www.npmjs.com
 pnpm add @vskstudio/takt-react @vskstudio/takt-core
 ```
 
-`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`. Since 0.10.0, the core peer is `>=0.12.1`.
+`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`. Since 0.10.1, the core peer is `>=0.12.2`.
 
 ## Quick start: provider + hook
 
