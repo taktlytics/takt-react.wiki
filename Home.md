@@ -25,7 +25,7 @@ A thin, SSR-safe React layer over [`@vskstudio/takt-core`](https://www.npmjs.com
 pnpm add @vskstudio/takt-react @vskstudio/takt-core
 ```
 
-`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`.
+`react` (`^18 || ^19`) and `@vskstudio/takt-core` are peer dependencies. Since 0.8.0 (route redaction), the core peer is `>=0.10.0`. Since 0.10.0, the core peer is `>=0.12.1`.
 
 ## Quick start — provider + hook
 
@@ -84,6 +84,8 @@ export function SignupButton() {
 | `redactRoutes`     | `string[]`            | none                 | Sensitive route patterns: a matching path is sent as the pattern, e.g. `['/verify/[token]', '/reset/:code']`. See [Route redaction](#route-redaction). |
 | `routeTemplates`   | `boolean`             | `false`              | Send every page as its route template instead of the real path. Needs `routeTemplate`. |
 | `routeTemplate`    | `() => string \| null` | none               | Returns the current route template, e.g. `reactRouterTemplate(router)`. Used when `routeTemplates` is on. Component prop only. |
+| `redactUndecodablePaths` | `boolean` | `true` | Send an undecodable path as `/[redacted]`. `false` decodes it leniently. Since 0.10.0. |
+| `track404` | `boolean` | `false` | Report 404 pages. |
 
 > Config props are read once when `<Takt>` mounts. Changing them afterwards has no effect, so remount the component to reconfigure. The one exception is `routeTemplate`: `<Takt>` always calls the function from the latest render.
 
@@ -131,6 +133,8 @@ export function App() {
 The CDN snippet does not support these options. Details and pattern syntax: [core wiki, Privacy](https://github.com/taktlytics/takt-core/wiki/Privacy#route-redaction).
 
 
+Since 0.10.0 (with `@vskstudio/takt-core` 0.12.1), a path that cannot be decoded, such as one with a malformed percent escape, is sent as `/[redacted]` by default, since the raw value may hide a secret. Pass `redactUndecodablePaths={false}` to decode it leniently instead.
+
 ## Declarative click tracking
 
 Two equivalent ways to track a click without writing a handler.
@@ -176,7 +180,7 @@ import '@vskstudio/takt-react/element'
 
 Privacy attributes (`respect-dnt`, `exclude-localhost`, `spa`) are on by default and only disabled by an explicit `"false"`/`"0"`. Presence flags (`outbound`, `files`) activate when the attribute is present.
 
-`redact-routes` takes a comma-separated list of route patterns, e.g. `redact-routes="/verify/[token],/reset/:code"`. `scrubUrl`, `track404`, `routeTemplates` and `routeTemplate` have no attribute equivalent (the element has no router).
+`redact-routes` takes a comma-separated list of route patterns, e.g. `redact-routes="/verify/[token],/reset/:code"`. `scrubUrl`, `track404`, `routeTemplates` and `routeTemplate` have no attribute equivalent (the element has no router). `track-404` enables 404 reporting, `file-extensions` (comma-separated) restricts `files` downloads, and `redact-undecodable-paths="false"` decodes undecodable paths leniently.
 
 ## Widgets
 
